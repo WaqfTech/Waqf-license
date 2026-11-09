@@ -109,3 +109,6 @@ When editing files inside `WaqfTech/Waqf-license`:
 - Uniform Shared Clauses: Any edit to the Preamble, Section 1 Definitions, or
   Section 3 General Provisions must be applied identically across all 7
   `WaqfDPL-*-1.0.md` files in the same commit.
+- RTL Markdown Tables: Wrap Arabic Markdown tables in `<div dir="rtl">` (with a
+  blank line after `<div dir="rtl">`) and use `---:` column separators so GitHub
+  renders columns right-to-left.

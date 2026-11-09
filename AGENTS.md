@@ -34,29 +34,31 @@ confirmed by the Waqif.
 
 ## Step 2: Map Answers to the Decision Matrix
 
-Select the base level (Levels 1 to 6) from the confirmed answers:
+Select the base level (Levels 1 to 6) and locale folder (`ar/` for the
+authoritative Arabic original, or `en/` for the English translation) from the
+confirmed answers:
 
-| Derivatives | Commercial | Copyleft | Chosen Level & File                  |
-| ----------- | ---------- | -------- | ------------------------------------ |
-| Allowed     | Allowed    | No       | Level 1: `WaqfDPL-Isnad-1.0.md`      |
-| Allowed     | Allowed    | Yes      | Level 2: `WaqfDPL-Mulzim-1.0.md`     |
-| Allowed     | Forbidden  | No       | Level 3: `WaqfDPL-Khayri-1.0.md`     |
-| Allowed     | Forbidden  | Yes      | Level 4: `WaqfDPL-Khayri-Mulzim-1.0.md` |
-| Forbidden   | Allowed    | N/A      | Level 5: `WaqfDPL-Mahfudh-1.0.md`    |
-| Forbidden   | Forbidden  | N/A      | Level 6: `WaqfDPL-Khayri-Mahfudh-1.0.md`|
+| Derivatives | Commercial | Copyleft | Chosen Level & File                        |
+| ----------- | ---------- | -------- | ------------------------------------------ |
+| Allowed     | Allowed    | No       | Level 1: `{ar,en}/WaqfDPL-Isnad-1.0.md`    |
+| Allowed     | Allowed    | Yes      | Level 2: `{ar,en}/WaqfDPL-Mulzim-1.0.md`   |
+| Allowed     | Forbidden  | No       | Level 3: `{ar,en}/WaqfDPL-Khayri-1.0.md`   |
+| Allowed     | Forbidden  | Yes      | Level 4: `{ar,en}/WaqfDPL-Khayri-Mulzim-1.0.md` |
+| Forbidden   | Allowed    | N/A      | Level 5: `{ar,en}/WaqfDPL-Mahfudh-1.0.md`  |
+| Forbidden   | Forbidden  | N/A      | Level 6: `{ar,en}/WaqfDPL-Khayri-Mahfudh-1.0.md` |
 
 If the Waqif answered "No" to Question 4 (Custom Condition), the base file
 above is the final license file. If the Waqif answered "Yes" to Question 4,
-proceed to Step 3 using `WaqfDPL-Muqayyad-1.0.md` (Level 7) wrapped around the
-chosen base level (1 to 6).
+proceed to Step 3 using `{ar,en}/WaqfDPL-Muqayyad-1.0.md` (Level 7) wrapped
+around the chosen base level (1 to 6).
 
-Completion criterion: A single base level (1 to 6) and final file path are
-identified.
+Completion criterion: A single base level (1 to 6) and final file path in `ar/`
+or `en/` are identified.
 
 ## Step 3: Validate Level 7 Custom Condition (When Applicable)
 
-When using `WaqfDPL-Muqayyad-1.0.md`, check the custom condition against the
-two structural consistency rules before writing the file:
+When using `{ar,en}/WaqfDPL-Muqayyad-1.0.md`, check the custom condition
+against the two structural consistency rules before writing the file:
 
 - Commercial Rule: A custom condition that restricts commercial use requires a
   non-commercial base level (Level 3, 4, or 6). If the user picked Level 1, 2,
@@ -70,14 +72,15 @@ two structural consistency rules before writing the file:
 
 Completion criterion: The custom condition passes both structural consistency
 rules and the two bracketed placeholders in Section 2 of
-`WaqfDPL-Muqayyad-1.0.md` are filled with concrete text.
+`{ar,en}/WaqfDPL-Muqayyad-1.0.md` are filled with concrete text.
 
 ## Step 4: Materialize the License in the Target Project
 
 Apply the chosen license to the user's project or content folder:
 
-1. Copy the selected `WaqfDPL-<Level>-1.0.md` file to `LICENSE.md` (or
-   `LICENSE`) in the target root.
+1. Copy the selected `ar/WaqfDPL-<Level>-1.0.md` or
+   `en/WaqfDPL-<Level>-1.0.md` file to `LICENSE.md` (or `LICENSE`) in the
+   target root.
 2. Insert the Arabic or English license notice block into the target
    `README.md` or copyright page, linking to `https://dev.waqftech.org/license`
    and `https://waqftech.org/license`:
@@ -100,15 +103,19 @@ copyright page.
 
 When editing files inside `WaqfTech/Waqf-license`:
 
-- Pure Legal Terms Only: Every `WaqfDPL-*-1.0.md` file contains only binding
-  legal clauses (Title, Preamble, Section 1 Definitions, Section 2 Grant and
-  Conditions for that single level, and Section 3 General Provisions).
+- Locale Folders: `ar/` holds the 7 authoritative Arabic license files and
+  `en/` holds the 7 English translations using identical canonical filenames
+  (`WaqfDPL-<Level>-1.0.md`).
+- Pure Legal Terms Only: Every `ar/WaqfDPL-*-1.0.md` and `en/WaqfDPL-*-1.0.md`
+  file contains only binding legal clauses (Title, Preamble, Section 1
+  Definitions, Section 2 Grant and Conditions for that single level, and
+  Section 3 General Provisions).
 - Commentary in README and Web UI: Place introductory framing, level
   comparisons, and application guides in [README.md](./README.md) and on
   `waqftech.org/license`.
 - Uniform Shared Clauses: Any edit to the Preamble, Section 1 Definitions, or
-  Section 3 General Provisions must be applied identically across all 7
-  `WaqfDPL-*-1.0.md` files in the same commit.
+  Section 3 General Provisions must be applied identically across all 7 files
+  in `ar/` and all 7 files in `en/` in the same commit.
 - RTL Markdown Tables: Wrap Arabic Markdown tables in `<div dir="rtl">` (with a
   blank line after `<div dir="rtl">`) and use `---:` column separators so GitHub
   renders columns right-to-left.

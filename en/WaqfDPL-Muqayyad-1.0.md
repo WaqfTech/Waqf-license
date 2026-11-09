@@ -44,6 +44,7 @@ To preserve the legal coherence and validity of the license, the additional cust
 1. **Commercial Restriction Rule**: If the Endower wishes to prohibit commercial use via the custom condition, they must select a base level that already prohibits commercial use (`WaqfDPL-Khayri`, `WaqfDPL-Khayri-Mulzim`, or `WaqfDPL-Khayri-Mahfudh`). Selecting a base level that permits commercial use (such as `WaqfDPL-Isnad` or `WaqfDPL-Mulzim`) and then prohibiting it via the custom condition is strictly invalid.
 2. **Modification Restriction Rule**: If the Endower wishes to prohibit modification via the custom condition, they must select a preserved base level that already prohibits modification (`WaqfDPL-Mahfudh` or `WaqfDPL-Khayri-Mahfudh`). Selecting a base level that permits modification (such as `WaqfDPL-Isnad` or `WaqfDPL-Mulzim`) and then prohibiting it via the custom condition is strictly invalid.
 3. **Priority and Severability Rule**: In the event of any explicit conflict or contradiction between the custom condition and the selected base level, the custom condition is deemed null and void, and the standard terms of the selected base level govern, protecting the stability of benefit and the general waqf interest.
+4. **Incorporation by Reference When Fields Are Unfilled**: If the bracketed fields above in the license file are left unpopulated, the base level and custom condition declared in the official Waqf or copyright notice accompanying the Work govern.
 
 ## 3. General Provisions
 

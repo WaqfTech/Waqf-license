@@ -1,7 +1,7 @@
 # AGENTS.md: Waqf-license
 
-Read the global agent rules at `~/.agents/AGENTS.md` first. They apply here
-too. This file defines two workflows:
+If `~/.agents/AGENTS.md` exists on the local machine, read it first; its rules
+apply here too. This file defines two workflows:
 
 1. Agentic License Selector: when a user asks you to help choose or apply a
    Waqf-DPL 1.0 license to their software, book, dataset, audio, video, or
@@ -68,7 +68,7 @@ against the two structural consistency rules before writing the file:
   If the user picked Level 1 to 4, switch the base level to Level 5 or 6.
 - GPL Interop Check: If the target project links with GPL-licensed code, warn
   the user that GPL forbids extra restrictions beyond GPL terms, and direct
-  them to `https://dev.waqftech.org/license/faq#gpl-and-prohibited-use`.
+  them to `https://waqftech.org/license/faq#gpl-and-prohibited-use`.
 
 Completion criterion: The custom condition passes both structural consistency
 rules and the two bracketed placeholders in Section 2 of
@@ -82,13 +82,19 @@ Apply the chosen license to the user's project or content folder:
    `en/WaqfDPL-<Level>-1.0.md` file to `LICENSE.md` (or `LICENSE`) in the
    target root.
 2. Insert the Arabic or English license notice block into the target
-   `README.md` or copyright page, linking to `https://dev.waqftech.org/license`
-   and `https://waqftech.org/license`:
+   `README.md` or copyright page, linking to the canonical production URL
+   `https://waqftech.org/license`:
 
 ```markdown
 هذا العمل هو وَقْفٌ لله تعالى تحت شروط رُخصة وَقْف الرَّقْمِيَّة العامَّة -
 الإصدار الأول: <Level Name> (<Level Identifier>).
-للاطلاع على نص الرخصة وشرحها: https://dev.waqftech.org/license
+للاطلاع على نص الرخصة وشرحها: https://waqftech.org/license
+```
+
+```markdown
+This work is an endowment (waqf) dedicated to God Almighty under the terms of
+the Waqf Digital Public License - Version 1.0: <Level Name> (<Level Identifier>).
+Full license text and guide: https://waqftech.org/en/license
 ```
 
 3. If the target has package metadata (`package.json`, `pyproject.toml`,

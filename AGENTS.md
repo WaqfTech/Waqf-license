@@ -117,8 +117,8 @@ When editing files inside `WaqfTech/Waqf-license`:
   Definitions, Section 2 Grant and Conditions for that single level, and
   Section 3 General Provisions).
 - Commentary in README and Web UI: Place introductory framing, level
-  comparisons, and application guides in [README.md](./README.md) and on
-  `waqftech.org/license`.
+  comparisons, and application guides in [README.md](./README.md),
+  [README.en.md](./README.en.md), and on `waqftech.org/license`.
 - Uniform Shared Clauses: Any edit to the Preamble, Section 1 Definitions, or
   Section 3 General Provisions must be applied identically across all 7 files
   in `ar/` and all 7 files in `en/` in the same commit.

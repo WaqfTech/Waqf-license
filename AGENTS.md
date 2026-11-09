@@ -1,24 +1,111 @@
 # AGENTS.md: Waqf-license
 
-Read the global agent rules at `~/.agents/AGENTS.md` first. They apply here too.
+Read the global agent rules at `~/.agents/AGENTS.md` first. They apply here
+too. This file defines two workflows:
 
-## What this is
+1. Agentic License Selector: when a user asks you to help choose or apply a
+   Waqf-DPL 1.0 license to their software, book, dataset, audio, video, or
+   design work.
+2. Repository Maintenance: when editing the legal texts in this repository.
 
-The canonical legal text repository for the Waqf Digital Public License (`Waqf-DPL 1.0`), split into 7 standalone per-level license files (`WaqfDPL-*-1.0.md`). For human overview, level descriptions, and how to apply the license, see [README.md](./README.md) and `https://dev.waqftech.org/license`.
+## 1. Agentic License Selector Workflow
 
-## Layout
+Translate the Waqif's intent into one of the 7 standalone license files through
+a 4-step workflow. Ask the interview questions before selecting a file whenever
+any of the three core axes (derivatives, commercial use, copyleft) is unstated.
 
-- `README.md`: Introductory framing, level comparison table, and application instructions (outside the binding clauses).
-- `WaqfDPL-Isnad-1.0.md`: Level 1 (Attribution only).
-- `WaqfDPL-Mulzim-1.0.md`: Level 2 (Attribution + ShareAlike / Copyleft).
-- `WaqfDPL-Khayri-1.0.md`: Level 3 (Attribution + NonCommercial).
-- `WaqfDPL-Khayri-Mulzim-1.0.md`: Level 4 (Attribution + NonCommercial + ShareAlike).
-- `WaqfDPL-Mahfudh-1.0.md`: Level 5 (Attribution + NoDerivatives).
-- `WaqfDPL-Khayri-Mahfudh-1.0.md`: Level 6 (Attribution + NonCommercial + NoDerivatives).
-- `WaqfDPL-Muqayyad-1.0.md`: Level 7 (Base level 1-6 + Custom Waqif condition).
+## Step 1: Interview the Waqif (3 Core Questions + 1 Optional)
 
-## Invariants
+Ask the Waqif only the unresolved questions below in plain Arabic or English:
 
-- Each `WaqfDPL-*-1.0.md` file contains only binding legal text (Preamble, Section 1 Definitions, Section 2 Grant and Conditions for that single level, and Section 3 General Provisions).
-- Keep educational explanations, level comparisons, and application instructions in `README.md` and on the website (`waqftech.org/license`), never inside the binding license files.
-- Shared sections (Preamble, Section 1 Definitions, and Section 3 General Provisions) must remain identical across all 7 files.
+1. Derivatives (التعديل والاشتقاق): Do you allow others to modify, translate,
+   or build upon the work, or must it stay intact in its exact original form?
+2. Commercial Use (الاستخدام التجاري): Do you allow commercial use, or restrict
+   the work to non-profit, charitable, educational, da'wah, and personal use?
+3. Copyleft / Viral Continuity (إلزام المشتقات بالوقف): Ask only when
+   derivatives are allowed. Must derivative works be distributed under the
+   exact same Waqf license, or may recipients license their additions freely
+   with attribution?
+4. Custom Condition (شرط خاص إضافي للواقف): Do you want to add a specific
+   custom condition (for example, limiting use to orphanages or Quran schools)?
+
+Completion criterion: All applicable answers (Questions 1 to 4) are explicitly
+confirmed by the Waqif.
+
+## Step 2: Map Answers to the Decision Matrix
+
+Select the base level (Levels 1 to 6) from the confirmed answers:
+
+| Derivatives | Commercial | Copyleft | Chosen Level & File                  |
+| ----------- | ---------- | -------- | ------------------------------------ |
+| Allowed     | Allowed    | No       | Level 1: `WaqfDPL-Isnad-1.0.md`      |
+| Allowed     | Allowed    | Yes      | Level 2: `WaqfDPL-Mulzim-1.0.md`     |
+| Allowed     | Forbidden  | No       | Level 3: `WaqfDPL-Khayri-1.0.md`     |
+| Allowed     | Forbidden  | Yes      | Level 4: `WaqfDPL-Khayri-Mulzim-1.0.md` |
+| Forbidden   | Allowed    | N/A      | Level 5: `WaqfDPL-Mahfudh-1.0.md`    |
+| Forbidden   | Forbidden  | N/A      | Level 6: `WaqfDPL-Khayri-Mahfudh-1.0.md`|
+
+If the Waqif answered "No" to Question 4 (Custom Condition), the base file
+above is the final license file. If the Waqif answered "Yes" to Question 4,
+proceed to Step 3 using `WaqfDPL-Muqayyad-1.0.md` (Level 7) wrapped around the
+chosen base level (1 to 6).
+
+Completion criterion: A single base level (1 to 6) and final file path are
+identified.
+
+## Step 3: Validate Level 7 Custom Condition (When Applicable)
+
+When using `WaqfDPL-Muqayyad-1.0.md`, check the custom condition against the
+two structural consistency rules before writing the file:
+
+- Commercial Rule: A custom condition that restricts commercial use requires a
+  non-commercial base level (Level 3, 4, or 6). If the user picked Level 1, 2,
+  or 5, switch the base level to Level 3, 4, or 6 respectively.
+- Derivatives Rule: A custom condition that restricts modification,
+  translation, or excerpting requires a preserved base level (Level 5 or 6).
+  If the user picked Level 1 to 4, switch the base level to Level 5 or 6.
+- GPL Interop Check: If the target project links with GPL-licensed code, warn
+  the user that GPL forbids extra restrictions beyond GPL terms, and direct
+  them to `https://dev.waqftech.org/license/faq#gpl-and-prohibited-use`.
+
+Completion criterion: The custom condition passes both structural consistency
+rules and the two bracketed placeholders in Section 2 of
+`WaqfDPL-Muqayyad-1.0.md` are filled with concrete text.
+
+## Step 4: Materialize the License in the Target Project
+
+Apply the chosen license to the user's project or content folder:
+
+1. Copy the selected `WaqfDPL-<Level>-1.0.md` file to `LICENSE.md` (or
+   `LICENSE`) in the target root.
+2. Insert the Arabic or English license notice block into the target
+   `README.md` or copyright page, linking to `https://dev.waqftech.org/license`
+   and `https://waqftech.org/license`:
+
+```markdown
+هذا العمل هو وَقْفٌ لله تعالى تحت شروط رُخصة وَقْف الرَّقْمِيَّة العامَّة -
+الإصدار الأول: <Level Name> (<Level Identifier>).
+للاطلاع على نص الرخصة وشرحها: https://dev.waqftech.org/license
+```
+
+3. If the target has package metadata (`package.json`, `pyproject.toml`,
+   `Cargo.toml`), set the license field to
+   `LicenseRef-WaqfDPL-<Level>-1.0`.
+
+Completion criterion: `LICENSE.md` exists in the target root with no unfilled
+`[...]` placeholders, and the notice block is present in the target README or
+copyright page.
+
+## 2. Repository Maintenance Rules
+
+When editing files inside `WaqfTech/Waqf-license`:
+
+- Pure Legal Terms Only: Every `WaqfDPL-*-1.0.md` file contains only binding
+  legal clauses (Title, Preamble, Section 1 Definitions, Section 2 Grant and
+  Conditions for that single level, and Section 3 General Provisions).
+- Commentary in README and Web UI: Place introductory framing, level
+  comparisons, and application guides in [README.md](./README.md) and on
+  `waqftech.org/license`.
+- Uniform Shared Clauses: Any edit to the Preamble, Section 1 Definitions, or
+  Section 3 General Provisions must be applied identically across all 7
+  `WaqfDPL-*-1.0.md` files in the same commit.

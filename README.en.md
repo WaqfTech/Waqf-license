@@ -9,6 +9,11 @@ Explore the interactive selector, level comparisons, and FAQ on the official por
 
 This repository is not limited to software and source code. It hosts the canonical legal texts of the Waqf Digital Public License (Waqf-DPL 1.0), designed for every beneficial digital work: books, academic research, audio and video recordings, designs, fonts, datasets, and software.
 
+## Collaborators
+
+- [@muayyad-alsadi](https://github.com/muayyad-alsadi) (Muayyad Alsadi)
+- [@theislampill](https://github.com/theislampill) (theIslampill)
+
 ## Introductory Framing (Outside the Binding License Terms)
 
 This license helps the Endower (*Al-Waqif*) translate their intent into binding legal license clauses by answering a few simple questions. Rather than forcing a rigid preset template onto the Endower, the license translates their actual intent as it is. It equally helps the Beneficiary (*Al-Muntafi'*) understand the exact boundaries of the rights granted by the Endower across 7 clear levels.

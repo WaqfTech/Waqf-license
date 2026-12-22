@@ -194,6 +194,11 @@ Full license text and guide: https://waqftech.org/en/license
    extra fields, secrets, submitter emails, or private URLs. Replace every
    example value with the project's real facts. Keep `WAQF-DPL.jsonc` in sync
    with `LICENSE.md` whenever the license, owner, or work URLs change.
+5. After owner approval, propose adding repository topics for discoverability:
+   use `waqf-dpl` as the canonical topic, and optionally add `waqf-license` as a
+   broader secondary topic. Never add or change repository topics without owner
+   approval. Repository topics are repository metadata; do not put them in
+   `WAQF-DPL.jsonc`.
 
 Completion criterion: `LICENSE.md` exists in the target root with no unfilled
 `[...]` placeholders, the notice block is present in the target README or

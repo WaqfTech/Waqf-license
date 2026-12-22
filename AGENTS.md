@@ -64,18 +64,31 @@ any of the three core axes (derivatives, commercial use, copyleft) is unstated.
 
 ## Step 1: Interview the Waqif (3 Core Questions + 1 Optional)
 
-Ask the Waqif only the unresolved questions below in plain Arabic or English:
+Ask the Waqif only the unresolved questions below in plain Arabic or English.
+When the agent environment provides an interactive question or single-choice
+tool (for example `AskUserQuestion`, `ask_user`, or a similar native UI), use it
+for these questions and for the conditional follow-up text. Otherwise ask in
+plain text. Never fake an interactive UI, and never infer an answer or default.
+Skip questions that do not apply.
 
-1. Derivatives (التعديل والاشتقاق): Do you allow others to modify, translate,
-   or build upon the work, or must it stay intact in its exact original form?
-2. Commercial Use (الاستخدام التجاري): Do you allow commercial use, or restrict
-   the work to non-profit, charitable, educational, da'wah, and personal use?
+1. Derivatives (التعديل والاشتقاق): Choose one option: allow others to modify,
+   translate, or build upon the work, or require it to stay intact in its exact
+   original form.
+2. Commercial Use (الاستخدام التجاري): Choose one option: allow commercial use,
+   or restrict the work to non-profit, charitable, educational, da'wah, and
+   personal use.
 3. Copyleft / Viral Continuity (إلزام المشتقات بالوقف): Ask only when
-   derivatives are allowed. Must derivative works be distributed under the
-   exact same Waqf license, or may recipients license their additions freely
-   with attribution?
-4. Custom Condition (شرط خاص إضافي للواقف): Do you want to add a specific
-   custom condition (for example, limiting use to orphanages or Quran schools)?
+   derivatives are allowed. Choose one option: derivative works must be
+   distributed under the exact same Waqf license, or recipients may license
+   their additions freely with attribution.
+4. Custom Condition (شرط خاص إضافي للواقف): Choose one option: no custom
+   condition, or yes and provide the specific condition text (for example,
+   limiting use to orphanages or Quran schools).
+
+If an interactive tool is available, present Questions 1 to 4 as single-choice
+questions with the two options above and add a free-text follow-up when the
+answer to Question 4 is yes. Do not show the Question 3 choices when the answer
+to Question 1 is that derivatives are not allowed.
 
 Completion criterion: All applicable answers (Questions 1 to 4) are explicitly
 confirmed by the Waqif.
@@ -341,6 +354,9 @@ Before submitting, ask the owner for anything missing or uncertain:
   verification code (OTP) by email and will share it with you promptly.
 
 Show the owner the exact values you plan to submit and wait for confirmation.
+When the agent environment provides an interactive question or single-choice
+tool, use it for missing facts, OTP confirmation, and final approval; otherwise
+ask in plain text. Never infer an answer.
 
 Do not set `ownershipConfirmed` to `true` until the owner or authorized
 maintainer has explicitly confirmed permission. If the owner is unavailable,

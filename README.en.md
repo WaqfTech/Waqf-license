@@ -49,6 +49,8 @@ Unlike Level 1 (`WaqfDPL-Isnad`), which places no restriction on forms of utiliz
 
 > This work is an endowment (waqf) dedicated to God Almighty under the terms of the Waqf Digital Public License - Version 1.0. The applied level is: [State level name and identifier, e.g., Binding Waqf by Attribution (WaqfDPL-Mulzim 1.0)]. Full license text and guide: https://waqftech.org/en/license
 
+6. (Optional, after owner approval) Add the repository topic `waqf-dpl`; optionally add `waqf-license` as a broader secondary topic for discovery.
+
 ## Interactive Selection via AI Agents (Agentic License Selector)
 
 [https://waqftech.org/license/AGENTS.md](https://waqftech.org/license/AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Antigravity`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 4 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically. It can then complete the directory submission flow at https://waqftech.org/directory.

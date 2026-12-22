@@ -331,7 +331,9 @@ Before submitting, ask the owner for anything missing or uncertain:
 - a public direct link to the license evidence,
 - confirmation of the public project URL and repository URL,
 - which category, languages, and tags fit best,
-- explicit permission to submit the completed entry for review.
+- explicit permission to submit the completed entry for review,
+- for agent API-key submission, confirmation that the owner expects a 6-digit
+  verification code (OTP) by email and will share it with you promptly.
 
 Show the owner the exact values you plan to submit and wait for confirmation.
 
@@ -349,6 +351,12 @@ request and replaces the contact details through the protected admin flow.
 
 Ask the owner for their name, verified email, and explicit permission before
 starting the handshake. Prepare the project payload first so the flow is quick.
+
+Before requesting the handshake, tell the owner clearly that they will receive
+a 6-digit one-time verification code (OTP) by email at the address they provide,
+that it expires in 10 minutes, and that they must share it with you promptly so
+you can finish the submission. Confirm they expect the email and agree before
+you request it.
 
 1. Request an owner verification code (does not create an entry):
 

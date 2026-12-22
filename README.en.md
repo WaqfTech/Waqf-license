@@ -51,6 +51,18 @@ Unlike Level 1 (`WaqfDPL-Isnad`), which places no restriction on forms of utiliz
 
 6. (Optional, after owner approval) Add the repository topic `waqf-dpl`; optionally add `waqf-license` as a broader secondary topic for discovery.
 
-## Interactive Selection via AI Agents (Agentic License Selector)
+## Agentic License Selector and Directory Submission
 
-[https://waqftech.org/license/AGENTS.md](https://waqftech.org/license/AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Antigravity`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 4 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically. It can then complete the directory submission flow at https://waqftech.org/directory.
+[https://waqftech.org/license/AGENTS.md](https://waqftech.org/license/AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Antigravity`, `OpenCode`, `Cursor`): the agent interviews the Endower with 4 simple questions using an interactive question tool when the environment supports it, maps the answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically. It can then complete the directory submission flow at https://waqftech.org/directory.
+
+Copy this prompt to your coding agent after replacing the bracketed values:
+
+```text
+Read https://waqftech.org/license/AGENTS.md and follow the full Waqf-DPL cycle.
+If your environment supports an interactive question tool, use it for the license questions and confirmations; otherwise ask me in chat.
+First check WAQF-DPL.jsonc if present and verify it against LICENSE.md using https://waqftech.org/schemas/waqf-dpl-1.0.json. If the project is not licensed under Waqf-DPL, identify its current license or unlicensed status, ask me the license-selection questions, recommend the right Waqf-DPL level, and help me apply it and create WAQF-DPL.jsonc after my approval.
+Then prepare a directory submission for my project.
+Public repository: <public repository URL>
+Public site: <project URL>
+Collect the required fields, ask me for anything missing (such as the exact Waqf-DPL level or contact details), and show me the final payload before submitting. Do not submit or invent facts without my confirmation.
+```

@@ -43,10 +43,11 @@ Unlike Level 1 (`WaqfDPL-Isnad`), which places no restriction on forms of utiliz
 1. Choose the level that matches your waqf intent using the [Interactive License Selector](https://waqftech.org/en/license/select) or from the table above.
 2. Copy the selected level file from `./en/` or `./ar/` into your project or book as `LICENSE.md`.
 3. **Special note when choosing Level 7 (`WaqfDPL-Muqayyad 1.0`)**: Make sure to fill in the two bracketed fields `[...]` in Section 2 of `LICENSE.md` (Applied Base Level and Endower's Additional Custom Condition), or use the [Interactive License Selector](https://waqftech.org/en/license/select) to generate a pre-filled `LICENSE.md` ready to copy or download.
-4. Add the following license notice in a prominent place (such as your `README.md` or copyright page):
+4. Create `WAQF-DPL.jsonc` in the work root next to `LICENSE.md` following the schema [`https://waqftech.org/schemas/waqf-dpl-1.0.json`](https://waqftech.org/schemas/waqf-dpl-1.0.json), so the level, endower, work links, and license evidence can be read by machines. For Level 7 add `baseLevel` and `customCondition`; for other levels omit both. See [AGENTS.md](./AGENTS.md) for the full fields and [WAQF-DPL.example.jsonc](./WAQF-DPL.example.jsonc) for an example.
+5. Add the following license notice in a prominent place (such as your `README.md` or copyright page):
 
 > This work is an endowment (waqf) dedicated to God Almighty under the terms of the Waqf Digital Public License - Version 1.0. The applied level is: [State level name and identifier, e.g., Binding Waqf by Attribution (WaqfDPL-Mulzim 1.0)]. Full license text and guide: https://waqftech.org/en/license
 
 ## Interactive Selection via AI Agents (Agentic License Selector)
 
-[AGENTS.md](./AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Gemini`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 3 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md` and the notice block automatically.
+[AGENTS.md](./AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Gemini`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 4 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically.

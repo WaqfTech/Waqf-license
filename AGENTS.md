@@ -76,7 +76,8 @@ rules and the two bracketed placeholders in Section 2 of
 
 ## Step 4: Materialize the License in the Target Project
 
-Apply the chosen license to the user's project or content folder:
+Apply the chosen license to the user's project or content folder after owner
+approval. Only the copyright holder can apply or change a license.
 
 1. Copy the selected `ar/WaqfDPL-<Level>-1.0.md` or
    `en/WaqfDPL-<Level>-1.0.md` file to `LICENSE.md` (or `LICENSE`) in the
@@ -100,10 +101,58 @@ Full license text and guide: https://waqftech.org/en/license
 3. If the target has package metadata (`package.json`, `pyproject.toml`,
    `Cargo.toml`), set the license field to
    `LicenseRef-WaqfDPL-<Level>-1.0`.
+4. Create `WAQF-DPL.jsonc` in the target root next to `LICENSE.md`. It is the
+   machine-readable declaration of the same license. Use
+   `https://waqftech.org/schemas/waqf-dpl-1.0.json` as `$schema` and include
+   exactly these fields:
+   - `$schema`: `https://waqftech.org/schemas/waqf-dpl-1.0.json`.
+   - `schemaVersion`: `1`.
+   - `licenseLevel`: the exact level identifier from the decision matrix, such
+     as `WaqfDPL-Mulzim 1.0`.
+   - `licensor`: the natural or legal person that owns the rights (the Waqif).
+   - `effectiveDate`: the date the license takes effect in `YYYY-MM-DD` form.
+   - `licenseFile`: relative path to the copied license file, normally
+     `LICENSE.md`.
+   - `licenseUrl`: `https://waqftech.org/license/1.0`.
+   - `licenseEvidenceUrl`: direct public link to the license file, such as
+     `https://github.com/<owner>/<repo>/blob/main/LICENSE.md`.
+   - `work`: an object containing `name` (1 to 120 characters), `repo` (public
+     repository URL), and `site` (public project URL).
+
+   Standard-level example:
+
+```jsonc
+{
+  "$schema": "https://waqftech.org/schemas/waqf-dpl-1.0.json",
+  "schemaVersion": 1,
+  "licenseLevel": "WaqfDPL-Mulzim 1.0",
+  "licensor": "Example Foundation",
+  "effectiveDate": "2026-12-22",
+  "licenseFile": "LICENSE.md",
+  "licenseUrl": "https://waqftech.org/license/1.0",
+  "licenseEvidenceUrl": "https://github.com/example/project/blob/main/LICENSE.md",
+  "work": {
+    "name": "Example Project",
+    "repo": "https://github.com/example/project",
+    "site": "https://example.org"
+  }
+}
+```
+
+   For `WaqfDPL-Muqayyad 1.0`, also include `baseLevel` (one of the six
+   standard level identifiers) and `customCondition` (the concrete condition,
+   with no bracketed placeholders). Omit both fields for every other level.
+   Comments are allowed, but the file must parse as JSONC and must not contain
+   extra fields, secrets, submitter emails, or private URLs. Replace every
+   example value with the project's real facts. Keep `WAQF-DPL.jsonc` in sync
+   with `LICENSE.md` whenever the license, owner, or work URLs change.
 
 Completion criterion: `LICENSE.md` exists in the target root with no unfilled
-`[...]` placeholders, and the notice block is present in the target README or
-copyright page.
+`[...]` placeholders, the notice block is present in the target README or
+copyright page, package metadata uses the matching license reference when
+present, and `WAQF-DPL.jsonc` exists in the target root, validates against the
+published schema, contains no unfilled placeholders, and states the same level
+and condition as `LICENSE.md`.
 
 ## 2. Repository Maintenance Rules
 

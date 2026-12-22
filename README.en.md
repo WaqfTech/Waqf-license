@@ -6,6 +6,7 @@ Explore the interactive selector, level comparisons, and FAQ on the official por
 
 - [Official Waqf-DPL Portal (English)](https://waqftech.org/en/license) · [البوابة الرسمية (العربية)](https://waqftech.org/license)
 - [Preview & Review Portal (English - Dev)](https://dev.waqftech.org/en/license) · [بوابة المراجعة (العربية)](https://dev.waqftech.org/license)
+- [Full agent guide: license, manifest, and directory submission](https://waqftech.org/license/AGENTS.md)
 
 This repository is not limited to software and source code. It hosts the canonical legal texts of the Waqf Digital Public License (Waqf-DPL 1.0), designed for every beneficial digital work: books, academic research, audio and video recordings, designs, fonts, datasets, and software.
 
@@ -43,11 +44,11 @@ Unlike Level 1 (`WaqfDPL-Isnad`), which places no restriction on forms of utiliz
 1. Choose the level that matches your waqf intent using the [Interactive License Selector](https://waqftech.org/en/license/select) or from the table above.
 2. Copy the selected level file from `./en/` or `./ar/` into your project or book as `LICENSE.md`.
 3. **Special note when choosing Level 7 (`WaqfDPL-Muqayyad 1.0`)**: Make sure to fill in the two bracketed fields `[...]` in Section 2 of `LICENSE.md` (Applied Base Level and Endower's Additional Custom Condition), or use the [Interactive License Selector](https://waqftech.org/en/license/select) to generate a pre-filled `LICENSE.md` ready to copy or download.
-4. Create `WAQF-DPL.jsonc` in the work root next to `LICENSE.md` following the schema [`https://waqftech.org/schemas/waqf-dpl-1.0.json`](https://waqftech.org/schemas/waqf-dpl-1.0.json), so the level, endower, work links, and license evidence can be read by machines. For Level 7 add `baseLevel` and `customCondition`; for other levels omit both. See [AGENTS.md](./AGENTS.md) for the full fields and [WAQF-DPL.example.jsonc](./WAQF-DPL.example.jsonc) for an example.
+4. Create `WAQF-DPL.jsonc` in the work root next to `LICENSE.md` following the schema [`https://waqftech.org/schemas/waqf-dpl-1.0.json`](https://waqftech.org/schemas/waqf-dpl-1.0.json), so the level, endower, work links, and license evidence can be read by machines. For Level 7 add `baseLevel` and `customCondition`; for other levels omit both. See [AGENTS.md](https://waqftech.org/license/AGENTS.md) for the full fields and [WAQF-DPL.example.jsonc](./WAQF-DPL.example.jsonc) for an example.
 5. Add the following license notice in a prominent place (such as your `README.md` or copyright page):
 
 > This work is an endowment (waqf) dedicated to God Almighty under the terms of the Waqf Digital Public License - Version 1.0. The applied level is: [State level name and identifier, e.g., Binding Waqf by Attribution (WaqfDPL-Mulzim 1.0)]. Full license text and guide: https://waqftech.org/en/license
 
 ## Interactive Selection via AI Agents (Agentic License Selector)
 
-[AGENTS.md](./AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Gemini`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 4 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically.
+[AGENTS.md](https://waqftech.org/license/AGENTS.md) defines an interactive workflow for AI coding and writing agents (`Claude Code`, `Gemini`, `OpenCode`, `Cursor`): when pointed at this repository, the agent interviews the Endower with 4 simple questions, maps their answers to one of the 7 levels in `./en/` or `./ar/`, validates structural consistency, and writes `LICENSE.md`, `WAQF-DPL.jsonc`, and the notice block automatically. It can then complete the directory submission flow at https://waqftech.org/directory.
